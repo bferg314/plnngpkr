@@ -45,7 +45,18 @@ test("a value already in the environment wins over .env", () => {
   assert.equal(envAfterLoading({ DATABASE_URL: "postgresql://shell/db" }).url, "postgresql://shell/db");
 });
 
-test("production does not read .env", () => {
+test("npm start (--prod) reads .env, and the environment still wins", () => {
+  assert.equal(envAfterLoading({}, "--prod").url, "postgresql://u:p@localhost:5432/fromfile");
+  assert.equal(envAfterLoading({ NODE_ENV: "production" }, "--prod").url, "postgresql://u:p@localhost:5432/fromfile");
+  assert.equal(envAfterLoading({ DATABASE_URL: "postgresql://shell/db" }, "--prod").url, "postgresql://shell/db");
+});
+
+test("a missing .env is fine", () => {
+  rmSync(path.join(dir, ".env"));
+  assert.deepEqual(envAfterLoading({}), { url: null, node: null });
+  assert.deepEqual(envAfterLoading({}, "--prod"), { url: null, node: null });
+});
+
+test("Docker (NODE_ENV=production without --prod) does not read .env", () => {
   assert.equal(envAfterLoading({ NODE_ENV: "production" }).url, null);
-  assert.equal(envAfterLoading({}, "--prod").url, null);
 });
