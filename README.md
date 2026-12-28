@@ -7,6 +7,8 @@
 **Fast, real-time Agile Planning Poker for engineering teams.**  
 No signups. No paywalls. Share a link and start estimating stories in seconds.
 
+**Live at [plnngpkr.tinyibex.com](https://plnngpkr.tinyibex.com)**
+
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-149eca?logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript)](https://www.typescriptlang.org/)
@@ -50,7 +52,7 @@ No signups. No paywalls. Share a link and start estimating stories in seconds.
 
 ### Prerequisites
 
-- **Node.js** 20+
+- **Node.js** 20.9+
 - **npm** (or pnpm / yarn / bun)
 - **PostgreSQL 16+** *(optional — falls back to in-memory storage automatically if `DATABASE_URL` is omitted)*
 
@@ -93,7 +95,7 @@ Builds the hardened multi-stage production `Dockerfile` locally alongside Postgr
 
 ```bash
 cp .env.example .env
-# Edit .env with yourPOSTGRES_PASSWORD and NEXT_PUBLIC_APP_URL
+# Edit .env with your POSTGRES_PASSWORD and NEXT_PUBLIC_APP_URL
 docker compose up -d --build
 ```
 
@@ -191,7 +193,7 @@ plnngpkr/
 │   └── stores/
 │       ├── roomStore.ts        # Zustand store & selectors for room state
 │       └── settingsStore.ts    # Persistent client theme preferences
-└── Dockerfile                  # Hardened multi-stage Node 20 Alpine build
+└── Dockerfile                  # Hardened multi-stage Node 24 Alpine build
 ```
 
 ---
