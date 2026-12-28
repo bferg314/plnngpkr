@@ -10,6 +10,9 @@ services:
       - PORT=3000
       - HOSTNAME=0.0.0.0
       - NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL}
+      # Empty means the app's own default (30 days, trust the proxy)
+      - ROOM_RETENTION_DAYS=${ROOM_RETENTION_DAYS:-}
+      - TRUST_PROXY=${TRUST_PROXY:-}
     depends_on:
       postgres:
         condition: service_healthy
