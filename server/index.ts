@@ -1,3 +1,4 @@
+import "./env"; // First: the imports below read process.env
 import { createServer } from "http";
 import { parse } from "url";
 import next from "next";

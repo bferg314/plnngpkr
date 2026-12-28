@@ -10,13 +10,14 @@
     "start": "tsx server/index.ts --prod",
     "start:next": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/lib/utils/__tests__/statistics.test.ts server/__tests__/rooms.test.ts server/__tests__/rateLimit.test.ts server/__tests__/participantKey.test.ts server/__tests__/rooms.db.test.ts server/__tests__/socket.test.ts server/__tests__/socket.hydration.test.ts",
+    "test": "tsx --test src/lib/utils/__tests__/statistics.test.ts server/__tests__/env.test.ts server/__tests__/rooms.test.ts server/__tests__/rateLimit.test.ts server/__tests__/participantKey.test.ts server/__tests__/rooms.db.test.ts server/__tests__/socket.test.ts server/__tests__/socket.hydration.test.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
+    "@next/env": "16.4.5",
     "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-dropdown-menu": "^2.1.16",
     "@radix-ui/react-scroll-area": "^1.2.10",
